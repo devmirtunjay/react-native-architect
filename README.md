@@ -4,6 +4,18 @@ A production-grade, enterprise-ready **React Native & Expo Router** boilerplate 
 
 ---
 
+## 📸 Screenshots
+
+| Dashboard (Responsive Layout) | Explore & Tabs |
+| :---: | :---: |
+| ![Dashboard](docs/screenshots/dashboard.png) | <img src="docs/screenshots/explore.png" width="280" alt="Explore Screen" /> |
+
+| Notifications | Settings (Dark Mode) |
+| :---: | :---: |
+| ![Notifications](docs/screenshots/notifications.png) | <img src="docs/screenshots/settings-dark.png" width="280" alt="Settings Dark Mode" /> |
+
+---
+
 ## 📁 Architecture Overview
 
 ```text
