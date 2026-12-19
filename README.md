@@ -64,11 +64,13 @@ MyFirstApp/
 │   ├── hooks/                     # Cross-feature utility hooks
 │   │   ├── use-theme-color.ts     # Theme color resolver
 │   │   ├── use-debounce.ts        # Search & input debouncing
-│   │   └── use-network.ts         # Connectivity detection
+│   │   ├── use-network.ts         # Connectivity detection
+│   │   └── use-responsive.ts      # Viewport breakpoints & responsive spacing
 │   │
 │   ├── store/                     # Global state management (Zustand)
 │   │   ├── auth-store.ts          # User credentials & persistent session
 │   │   ├── theme-store.ts         # Light/Dark/System theme switcher
+│   │   ├── notifications-store.ts # Shared notifications & unread badge state
 │   │   └── index.ts
 │   │
 │   ├── constants/                 # Design tokens & environment configs
@@ -89,7 +91,10 @@ MyFirstApp/
 ├── app.json                       # Expo application manifest
 ├── package.json                   # Project dependencies and run scripts
 ├── tsconfig.json                  # TypeScript configuration with @/* path aliases
+├── jest.config.js                 # Jest + jest-expo unit test configuration
+├── jest.setup.ts                  # Shared test mocks (AsyncStorage, Router, Icons)
 ├── eas.json                       # Expo Application Services build configurations
+├── LICENSE                        # MIT License
 └── .gitignore                     # Git ignore rules for node_modules, builds & keys
 ```
 
@@ -99,13 +104,14 @@ MyFirstApp/
 
 - **Framework**: [Expo SDK 58](https://expo.dev) + [React Native 0.88](https://reactnative.dev)
 - **Routing**: [Expo Router v58](https://docs.expo.dev/router/introduction/) (File-system based navigation)
-- **Navigation Components**: Drawer Navigation (`@react-navigation/drawer`) + Bottom Tabs + Native Stacks
+- **Navigation Components**: Expo Router Drawer (`expo-router/drawer`) + Bottom Tabs + Native Stacks
 - **State Management**: [Zustand](https://github.com/pmndrs/zustand) with persistent storage
 - **Local Storage**: `@react-native-async-storage/async-storage`
 - **Networking**: [Axios](https://axios-http.com) with automatic authorization interceptor
 - **Real-Time**: Native WebSocket client with reconnection exponential backoff
 - **Animations & Gestures**: `react-native-reanimated` + `react-native-gesture-handler`
 - **Icons**: `@expo/vector-icons` (Ionicons)
+- **Testing**: [Jest](https://jestjs.io/) (`jest-expo`) + [React Native Testing Library](https://callstack.github.io/react-native-testing-library/)
 - **Language**: TypeScript with strict mode and path aliasing (`@/*`)
 
 ---
@@ -129,6 +135,11 @@ From the interactive terminal:
 ### 3. Type Checking
 ```bash
 npm run type-check
+```
+
+### 4. Unit Testing
+```bash
+npm test
 ```
 
 ---
