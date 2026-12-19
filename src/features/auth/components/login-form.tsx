@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
-import { AppInput } from '@/components/ui/app-input';
+import { AppInput, AppInputRef } from '@/components/ui/app-input';
 import { AppButton } from '@/components/ui/app-button';
 import { useAuth } from '../hooks/use-auth';
 import { validators } from '@/utils/validators';
@@ -11,6 +11,8 @@ export const LoginForm: React.FC = () => {
   const router = useRouter();
   const colors = useThemeStore((state) => state.colors);
   const { login, isSubmitting } = useAuth();
+
+  const passwordRef = useRef<AppInputRef>(null);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -64,10 +66,14 @@ export const LoginForm: React.FC = () => {
         keyboardType="email-address"
         autoCapitalize="none"
         autoComplete="email"
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordRef.current?.focus()}
         error={errors.email}
       />
 
       <AppInput
+        ref={passwordRef}
         label="Password"
         placeholder="Enter your password"
         value={password}
@@ -76,6 +82,8 @@ export const LoginForm: React.FC = () => {
           if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
         }}
         isPassword
+        returnKeyType="done"
+        onSubmitEditing={handleSubmit}
         error={errors.password}
       />
 

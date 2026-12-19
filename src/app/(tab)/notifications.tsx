@@ -6,9 +6,11 @@ import { NotificationItem } from '@/features/notifications/components/notificati
 import { useNotifications } from '@/features/notifications/hooks/use-notifications';
 import { AppLoader } from '@/components/ui/app-loader';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function TabNotificationsScreen() {
   const colors = useThemeStore((state) => state.colors);
+  const { horizontalPadding, contentMaxWidth } = useResponsive();
   const {
     notifications,
     unreadCount,
@@ -19,8 +21,8 @@ export default function TabNotificationsScreen() {
   } = useNotifications();
 
   return (
-    <ScreenContainer edges={['left', 'right', 'bottom']} style={styles.container}>
-      <View style={[styles.headerBar, { borderBottomColor: colors.border }]}>
+    <ScreenContainer edges={['left', 'right', 'bottom']} maxContentWidth={contentMaxWidth} style={styles.container}>
+      <View style={[styles.headerBar, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
         <View style={styles.titleRow}>
           <Text style={[styles.headerTitle, { color: colors.text }]}>Notifications</Text>
           {unreadCount > 0 && (
@@ -47,7 +49,7 @@ export default function TabNotificationsScreen() {
           keyExtractor={(item) => item.id}
           refreshing={isLoading}
           onRefresh={refresh}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingHorizontal: horizontalPadding }]}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
             <NotificationItem
@@ -86,6 +88,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    flexShrink: 1,
+    marginRight: 12,
   },
   headerTitle: {
     fontSize: 18,

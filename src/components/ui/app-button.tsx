@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
   },
   baseText: {
     textAlign: 'center',
+    flexShrink: 1,
   },
   leftIconContainer: {
     marginRight: 8,

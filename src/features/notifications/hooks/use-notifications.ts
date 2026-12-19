@@ -1,62 +1,48 @@
-import { useState, useEffect, useCallback } from 'react';
-import { notificationsService } from '../services/notifications-service';
+import { useEffect } from 'react';
 import { socketService } from '@/services/socket';
+import { useNotificationsStore } from '@/store/notifications-store';
 import { AppNotification } from '../types';
 
+let activeSocketSubscribers = 0;
+let unsubscribeSocket: (() => void) | null = null;
+
 export function useNotifications() {
-  const [notifications, setNotifications] = useState<AppNotification[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const notifications = useNotificationsStore((state) => state.notifications);
+  const isLoading = useNotificationsStore((state) => state.isLoading);
+  const error = useNotificationsStore((state) => state.error);
+  const hasFetched = useNotificationsStore((state) => state.hasFetched);
+  const fetchNotifications = useNotificationsStore((state) => state.fetchNotifications);
+  const markAsRead = useNotificationsStore((state) => state.markAsRead);
+  const markAllAsRead = useNotificationsStore((state) => state.markAllAsRead);
+  const addNotification = useNotificationsStore((state) => state.addNotification);
 
-  const fetchNotifications = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await notificationsService.getNotifications();
-      setNotifications(data);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to load notifications';
-      setError(msg);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  const markAsRead = async (id: string) => {
-    try {
-      await notificationsService.markAsRead(id);
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-      );
-    } catch (err) {
-      console.error('Error marking as read:', err);
-    }
-  };
-
-  const markAllAsRead = async () => {
-    try {
-      await notificationsService.markAllAsRead();
-      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
-    } catch (err) {
-      console.error('Error marking all as read:', err);
-    }
-  };
-
-  // Real-time socket listener for live notifications
   useEffect(() => {
-    fetchNotifications();
+    if (!hasFetched && !isLoading) {
+      fetchNotifications();
+    }
+  }, [hasFetched, isLoading, fetchNotifications]);
 
-    const unsubscribe = socketService.subscribe('new_notification', (data) => {
-      const newNotif = data as AppNotification;
-      if (newNotif && newNotif.id) {
-        setNotifications((prev) => [newNotif, ...prev]);
-      }
-    });
+  // Real-time socket listener shared across consumers
+  useEffect(() => {
+    activeSocketSubscribers += 1;
+    if (activeSocketSubscribers === 1) {
+      unsubscribeSocket = socketService.subscribe('new_notification', (data) => {
+        const newNotif = data as AppNotification;
+        if (newNotif && newNotif.id) {
+          addNotification(newNotif);
+        }
+      });
+    }
 
     return () => {
-      unsubscribe();
+      activeSocketSubscribers -= 1;
+      if (activeSocketSubscribers <= 0) {
+        activeSocketSubscribers = 0;
+        unsubscribeSocket?.();
+        unsubscribeSocket = null;
+      }
     };
-  }, [fetchNotifications]);
+  }, [addNotification]);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 

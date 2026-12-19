@@ -9,10 +9,12 @@ import { AppInput } from '@/components/ui/app-input';
 import { AppButton } from '@/components/ui/app-button';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function DrawerProfileScreen() {
   const router = useRouter();
   const colors = useThemeStore((state) => state.colors);
+  const { horizontalPadding } = useResponsive();
   const { profile, stats, isLoading, isUpdating, refresh, updateProfile } = useProfile();
   const { logout } = useAuth();
 
@@ -55,9 +57,10 @@ export default function DrawerProfileScreen() {
     <ScreenContainer
       scrollable
       edges={['left', 'right', 'bottom']}
+      maxContentWidth={680}
       refreshing={isLoading}
       onRefresh={refresh}
-      contentContainerStyle={styles.container}
+      contentContainerStyle={[styles.container, { padding: horizontalPadding }]}
     >
       {profile && <ProfileCard profile={profile} stats={stats} />}
 
@@ -132,11 +135,13 @@ const styles = StyleSheet.create({
   },
   actionRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     gap: 12,
   },
   actionBtn: {
     flex: 1,
+    minWidth: 120,
   },
   editBtn: {
     marginBottom: 12,

@@ -7,10 +7,12 @@ import { LoginForm } from '@/features/auth/components/login-form';
 import { AppButton } from '@/components/ui/app-button';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function LoginScreen() {
   const router = useRouter();
   const colors = useThemeStore((state) => state.colors);
+  const { isSmallScreen, formMaxWidth } = useResponsive();
   const { login } = useAuth();
 
   const handleDemoLogin = async () => {
@@ -19,7 +21,17 @@ export default function LoginScreen() {
   };
 
   return (
-    <ScreenContainer scrollable contentContainerStyle={styles.container}>
+    <ScreenContainer
+      scrollable
+      maxContentWidth={formMaxWidth}
+      contentContainerStyle={[
+        styles.container,
+        {
+          paddingHorizontal: isSmallScreen ? 16 : 24,
+          paddingVertical: isSmallScreen ? 24 : 40,
+        },
+      ]}
+    >
       <View style={styles.header}>
         <View style={[styles.logoBadge, { backgroundColor: colors.primary + '18' }]}>
           <Ionicons name="cube-outline" size={40} color={colors.primary} />

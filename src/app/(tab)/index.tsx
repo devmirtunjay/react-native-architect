@@ -5,11 +5,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { ScreenContainer } from '@/components/layout/screen-container';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function TabHomeScreen() {
   const router = useRouter();
   const colors = useThemeStore((state) => state.colors);
   const { user } = useAuth();
+  const { horizontalPadding, contentMaxWidth } = useResponsive();
 
   const feedItems = [
     {
@@ -36,11 +38,18 @@ export default function TabHomeScreen() {
   ];
 
   return (
-    <ScreenContainer scrollable edges={['left', 'right', 'bottom']} contentContainerStyle={styles.container}>
+    <ScreenContainer
+      scrollable
+      edges={['left', 'right', 'bottom']}
+      maxContentWidth={contentMaxWidth}
+      contentContainerStyle={[styles.container, { padding: horizontalPadding }]}
+    >
       <View style={styles.topHeader}>
-        <View>
+        <View style={styles.topHeaderTextCol}>
           <Text style={[styles.greeting, { color: colors.textSecondary }]}>Hello,</Text>
-          <Text style={[styles.title, { color: colors.text }]}>{user?.name || 'Architect User'}</Text>
+          <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+            {user?.name || 'Architect User'}
+          </Text>
         </View>
         <TouchableOpacity
           style={[styles.drawerNavButton, { backgroundColor: colors.surfaceVariant }]}
@@ -88,6 +97,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 20,
+  },
+  topHeaderTextCol: {
+    flex: 1,
+    marginRight: 12,
   },
   greeting: {
     fontSize: 14,

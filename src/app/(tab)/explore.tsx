@@ -5,6 +5,7 @@ import { ScreenContainer } from '@/components/layout/screen-container';
 import { AppInput } from '@/components/ui/app-input';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 interface TemplateModule {
   id: string;
@@ -68,6 +69,7 @@ const TEMPLATE_MODULES: TemplateModule[] = [
 
 export default function TabExploreScreen() {
   const colors = useThemeStore((state) => state.colors);
+  const { horizontalPadding, contentMaxWidth } = useResponsive();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const debouncedSearch = useDebounce(search, 250);
@@ -88,8 +90,8 @@ export default function TabExploreScreen() {
   }, [activeCategory, debouncedSearch]);
 
   return (
-    <ScreenContainer edges={['left', 'right', 'bottom']} style={styles.container}>
-      <View style={styles.header}>
+    <ScreenContainer edges={['left', 'right', 'bottom']} maxContentWidth={contentMaxWidth} style={styles.container}>
+      <View style={[styles.header, { paddingHorizontal: horizontalPadding }]}>
         <AppInput
           placeholder="Search modules, files, or patterns..."
           value={search}
@@ -131,7 +133,7 @@ export default function TabExploreScreen() {
       <FlatList
         data={filteredModules}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[styles.listContent, { paddingHorizontal: horizontalPadding }]}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <View style={[styles.moduleCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -206,6 +208,8 @@ const styles = StyleSheet.create({
   moduleName: {
     fontSize: 16,
     fontWeight: '700',
+    flex: 1,
+    marginRight: 8,
   },
   categoryBadge: {
     paddingHorizontal: 8,

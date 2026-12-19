@@ -5,11 +5,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { ScreenContainer } from '@/components/layout/screen-container';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useThemeStore } from '@/store/theme-store';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function DrawerDashboardScreen() {
   const router = useRouter();
   const colors = useThemeStore((state) => state.colors);
   const { user } = useAuth();
+  const { isTablet, isLandscape, horizontalPadding, contentMaxWidth } = useResponsive();
+  const cardWidth = isTablet || isLandscape ? '23.5%' : '48%';
 
   const architectureHighlights = [
     {
@@ -35,7 +38,12 @@ export default function DrawerDashboardScreen() {
   ];
 
   return (
-    <ScreenContainer scrollable edges={['left', 'right', 'bottom']} contentContainerStyle={styles.container}>
+    <ScreenContainer
+      scrollable
+      edges={['left', 'right', 'bottom']}
+      maxContentWidth={contentMaxWidth}
+      contentContainerStyle={[styles.container, { padding: horizontalPadding }]}
+    >
       {/* Welcome Banner */}
       <View style={[styles.banner, { backgroundColor: colors.primary }]}>
         <View style={styles.bannerContent}>
@@ -52,7 +60,7 @@ export default function DrawerDashboardScreen() {
       <Text style={[styles.sectionTitle, { color: colors.text }]}>Quick Access</Text>
       <View style={styles.quickActionsGrid}>
         <TouchableOpacity
-          style={[styles.quickCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          style={[styles.quickCard, { width: cardWidth, backgroundColor: colors.card, borderColor: colors.border }]}
           onPress={() => router.push('/(tab)')}
           activeOpacity={0.7}
         >
@@ -64,7 +72,7 @@ export default function DrawerDashboardScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.quickCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          style={[styles.quickCard, { width: cardWidth, backgroundColor: colors.card, borderColor: colors.border }]}
           onPress={() => router.push('/(tab)/explore')}
           activeOpacity={0.7}
         >
@@ -76,7 +84,7 @@ export default function DrawerDashboardScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.quickCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          style={[styles.quickCard, { width: cardWidth, backgroundColor: colors.card, borderColor: colors.border }]}
           onPress={() => router.push('/(tab)/notifications')}
           activeOpacity={0.7}
         >
@@ -88,7 +96,7 @@ export default function DrawerDashboardScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.quickCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          style={[styles.quickCard, { width: cardWidth, backgroundColor: colors.card, borderColor: colors.border }]}
           onPress={() => router.push('/(drawer)/profile')}
           activeOpacity={0.7}
         >

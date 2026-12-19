@@ -1,15 +1,21 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Drawer } from 'expo-router/drawer';
-import { DrawerContentScrollView, DrawerItemList, DrawerContentComponentProps } from '@react-navigation/drawer';
+import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions } from 'react-native';
+import {
+  Drawer,
+  DrawerContentScrollView,
+  DrawerItemList,
+  DrawerContentComponentProps,
+} from 'expo-router/drawer';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useThemeStore } from '@/store/theme-store';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { CONFIG } from '@/constants/config';
 
-function CustomDrawerContent(props: any) {
+function CustomDrawerContent(props: DrawerContentComponentProps) {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const colors = useThemeStore((state) => state.colors);
   const { user, logout } = useAuth();
 
@@ -22,7 +28,15 @@ function CustomDrawerContent(props: any) {
     <View style={[styles.drawerContainer, { backgroundColor: colors.background }]}>
       <DrawerContentScrollView {...props} contentContainerStyle={styles.scrollContainer}>
         {/* User Info Header */}
-        <View style={[styles.userSection, { borderBottomColor: colors.border }]}>
+        <View
+          style={[
+            styles.userSection,
+            {
+              borderBottomColor: colors.border,
+              paddingTop: Math.max(insets.top + 16, 28),
+            },
+          ]}
+        >
           <View style={[styles.avatarBadge, { backgroundColor: colors.primary }]}>
             <Text style={styles.avatarInitials}>
               {user?.name ? user.name.charAt(0).toUpperCase() : 'A'}
@@ -54,7 +68,15 @@ function CustomDrawerContent(props: any) {
       </DrawerContentScrollView>
 
       {/* Footer with Logout */}
-      <View style={[styles.footer, { borderTopColor: colors.border }]}>
+      <View
+        style={[
+          styles.footer,
+          {
+            borderTopColor: colors.border,
+            paddingBottom: Math.max(insets.bottom + 12, 20),
+          },
+        ]}
+      >
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout} activeOpacity={0.7}>
           <Ionicons name="log-out-outline" size={20} color={colors.danger} />
           <Text style={[styles.logoutText, { color: colors.danger }]}>Sign Out</Text>
@@ -69,6 +91,8 @@ function CustomDrawerContent(props: any) {
 
 export default function DrawerLayout() {
   const colors = useThemeStore((state) => state.colors);
+  const { width } = useWindowDimensions();
+  const drawerWidth = Math.min(300, Math.round(width * 0.8));
 
   return (
     <Drawer
@@ -83,7 +107,7 @@ export default function DrawerLayout() {
         drawerActiveBackgroundColor: colors.primary + '15',
         drawerStyle: {
           backgroundColor: colors.background,
-          width: 290,
+          width: drawerWidth,
         },
         headerShadowVisible: false,
       }}

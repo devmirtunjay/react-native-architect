@@ -5,9 +5,11 @@ import { ScreenContainer } from '@/components/layout/screen-container';
 import { useThemeStore, ThemeMode } from '@/store/theme-store';
 import { storage } from '@/utils/storage';
 import { CONFIG } from '@/constants/config';
+import { useResponsive } from '@/hooks/use-responsive';
 
 export default function DrawerSettingsScreen() {
   const { mode, setMode, colors } = useThemeStore();
+  const { horizontalPadding } = useResponsive();
   const [pushEnabled, setPushEnabled] = useState(true);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
@@ -36,7 +38,12 @@ export default function DrawerSettingsScreen() {
   };
 
   return (
-    <ScreenContainer scrollable edges={['left', 'right', 'bottom']} contentContainerStyle={styles.container}>
+    <ScreenContainer
+      scrollable
+      edges={['left', 'right', 'bottom']}
+      maxContentWidth={680}
+      contentContainerStyle={[styles.container, { padding: horizontalPadding }]}
+    >
       {/* Theme Section */}
       <Text style={[styles.sectionHeading, { color: colors.textSecondary }]}>APPEARANCE</Text>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -172,15 +179,18 @@ const styles = StyleSheet.create({
   },
   themeSelectorRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     gap: 8,
   },
   themeButton: {
     flex: 1,
+    minWidth: 88,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
+    paddingHorizontal: 8,
     borderRadius: 8,
     borderWidth: 1,
     gap: 6,
@@ -233,5 +243,8 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 14,
     fontWeight: '500',
+    flexShrink: 1,
+    marginLeft: 16,
+    textAlign: 'right',
   },
 });

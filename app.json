@@ -7,10 +7,9 @@
     "icon": "./assets/images/icon.png",
     "scheme": "reactnativearchitect",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.reactnativearchitect"
+      "bundleIdentifier": "com.example.reactnativearchitect"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +18,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.anonymous.reactnativearchitect",
+      "package": "com.example.reactnativearchitect",
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -36,7 +35,9 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
